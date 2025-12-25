@@ -1,4 +1,0 @@
-- name: tache de copie
-  copy:
-      src: myapp-g20.war
-      dest: /opt/tomcat/webapps
