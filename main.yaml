@@ -1,0 +1,5 @@
+- name: lancement role
+  hosts: all
+  become: yes
+  roles:
+      - myapp
