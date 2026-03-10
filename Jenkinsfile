@@ -4,7 +4,7 @@ pipeline {
         SONARQUBE_SERVER= 'sonar-server'
         //SCANNER_HOME= tool 'sonar-scanner'
         BUILD_NUMBER= "${env.BUILD_NUMBER}"
-        MAVEN_IMAGE = "arezkiguezout/myapp-base-devsecops"
+        MAVEN_IMAGE = "96622564/myapp-base-devsecops"
     }
 
     stages{
