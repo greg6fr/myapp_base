@@ -73,7 +73,7 @@ pipeline {
 
         stage('push new code to gitlab'){
             environment{
-                GIT_REPO_NAME='myapp_j2e_learning'
+                GIT_REPO_NAME='myapp_base.git'
                 GIT_USER_NAME='jules.gregoire'
             }
             steps{
@@ -88,7 +88,7 @@ pipeline {
                         sed -i "s|96622564/myapp-base-devsecops:[^ ]*|96622564/myapp-base-devsecops:${BUILD_NUMBER}|" deploy.yaml
                         git add deploy.yaml
                         git commit -m "Update deployment image to version ${BUILD_NUMBER}"
-                        git push https://${GIT_USER_NAME}:\$gitlab@repo-dev.efi-academy.com/${GIT_USER_NAME}/${GIT_REPO_NAME}/heads/master
+                        git push https://${GIT_USER_NAME}:\$gitlab@repo-dev.efi-academy.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:master
                         """
                     }
                 }
