@@ -6,11 +6,11 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: "myapp-gxx-devsecops.lan"
+  - host: "myapp-g23-devsecops.lan"
     http:
       paths:
       - pathType: Prefix
-        path: "/jules"
+        path: "/"
         backend:
           service:
             name: myapp-svc
