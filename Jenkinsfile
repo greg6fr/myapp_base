@@ -73,7 +73,7 @@ pipeline {
 
         stage('push new code to gitlab'){
             environment{
-                GIT_REPO_NAME='myapp_base.git'
+                GIT_REPO_NAME='myapp_base'
                 GIT_USER_NAME='jules.gregoire'
             }
             steps{
