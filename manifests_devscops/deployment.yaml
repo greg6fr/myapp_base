@@ -15,4 +15,4 @@ spec:
     spec:
        containers:
        - name: my-app
-         image: arezkiguezout/myapp-base-devsecops:1
+         image: 96622564/myapp-base-devsecops:1
