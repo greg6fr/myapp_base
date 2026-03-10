@@ -10,7 +10,7 @@ spec:
     http:
       paths:
       - pathType: Prefix
-        path: "/"
+        path: "/jules"
         backend:
           service:
             name: myapp-svc
