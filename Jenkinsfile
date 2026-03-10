@@ -63,7 +63,7 @@ pipeline {
         stage('Docker Push'){
             steps{
                 script{
-                    withDockerRegistry(credentialsId: 'docker_id', url: 'https://index.docker.io/v1/'){
+                    withDockerRegistry(credentialsId: 'id_docker_jules', url: 'https://index.docker.io/v1/'){
                         //docker.image("${env.MAVEN_IMAGE}").push(latest)
                         sh "docker push ${env.MAVEN_IMAGE}:${BUILD_NUMBER}"
                     }
@@ -78,7 +78,7 @@ pipeline {
             }
             steps{
                 dir('manifests_devscops'){
-                    withCredentials([string(credentialsId:'GitLab', variable: 'gitlab')]){
+                    withCredentials([string(credentialsId:'id_gitlab_jules', variable: 'gitlab')]){
                         sh """
                         git config user.name "Jules Gregoire"
                         git config user.email "jules.gregoire@test.com"
