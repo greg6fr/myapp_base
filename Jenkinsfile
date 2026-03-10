@@ -74,18 +74,18 @@ pipeline {
         stage('push new code to gitlab'){
             environment{
                 GIT_REPO_NAME='myapp_j2e_learning'
-                GIT_USER_NAME='arezkiguezout'
+                GIT_USER_NAME='jules.gregoire'
             }
             steps{
                 dir('manifests-devsecops'){
                     withCredentials([string(credentialsId:'GitLab', variable: 'gitlab')]){
                         sh """
-                        git config user.name "arezki"
-                        git config user.email "arezki@test.com"
-                        imageTag=\$(grep -oP '(?<=arezkiguezout/myapp-base-devsecops:)[^ ]+' deploy.yaml)
+                        git config user.name "Jules Gregoire"
+                        git config user.email "jules.gregoire@test.com"
+                        imageTag=\$(grep -oP '(?<=jules.gregoire/myapp-base-devsecops:)[^ ]+' deploy.yaml)
                         echo \$imageTag
                         echo ${MAVEN_IMAGE}:\$imageTag
-                        sed -i "s|arezkiguezout/myapp-base-devsecops:\$imageTag|arezkiguezout/myapp-base-devsecops:${BUILD_NUMBER}|" deploy.yaml
+                        sed -i "s|jules.gregoire/myapp-base-devsecops:\$imageTag|jules.gregoire/myapp-base-devsecops:${BUILD_NUMBER}|" deploy.yaml
                         git add deploy.yaml
                         git commit -m "Update deployment image to version ${BUILD_NUMBER}"
                         git push https://${GIT_USER_NAME}:\$gitlab@repo-dev.efi-academy.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:master
