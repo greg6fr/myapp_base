@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: myapp-gxx-devsecops-ingress
-  namespace: myapp-gxx-devsecops
+  namespace: mavenapp-jules
 spec:
   ingressClassName: nginx
   rules:
