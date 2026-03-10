@@ -13,35 +13,35 @@ pipeline {
                 checkout scm
             }
         }
-        // stage('Analyse Sonarqube'){
-        //     environment {
-        //         SCANNER_HOME = tool 'sonar-scanner'
-        //     }
-        //     steps{
-        //         withSonarQubeEnv("${SONARQUBE_SERVER}"){
-        //             sh """
-        //             ${SCANNER_HOME}/bin/sonar-scanner \
-        //             -Dsonar.projectKey=maven-demo \
-        //             -Dsonar.projectName=maven-demo \
-        //             -Dsonar.sources=.
-        //             """
-        //         }
-        //     }
-        // }
-        // stage('Quality Gate'){
-        //     steps{
-        //         timeout(time: 5, unit:'MINUTES'){
-        //             waitForQualityGate abortPipeline:false
-        //         }   
-        //     }
-        // }
+        stage('Analyse Sonarqube'){
+            environment {
+                SCANNER_HOME = tool 'sonar-scanner'
+            }
+            steps{
+                withSonarQubeEnv("${SONARQUBE_SERVER}"){
+                    sh """
+                    ${SCANNER_HOME}/bin/sonar-scanner \
+                    -Dsonar.projectKey=maven-demo \
+                    -Dsonar.projectName=maven-demo \
+                    -Dsonar.sources=.
+                    """
+                }
+            }
+        }
+        stage('Quality Gate'){
+            steps{
+                timeout(time: 5, unit:'MINUTES'){
+                    waitForQualityGate abortPipeline:false
+                }   
+            }
+        }
 
-        // stage('Trivy File Scan'){
-        //     steps{
-        //         echo "Trivy File Scan"
-        //         sh 'trivy fs . > rapportfs.txt'
-        //     }
-        // }
+        stage('Trivy File Scan'){
+            steps{
+                echo "Trivy File Scan"
+                sh 'trivy fs . > rapportfs.txt'
+            }
+        }
 
         stage('Build Image Docker'){
             steps{
@@ -51,14 +51,14 @@ pipeline {
             }
         }
 
-        // stage('Trivy Image Scan'){
-        //     environment{
-        //         TMPDIR = "/var/tmp"
-        //     }
-        //     steps{
-        //         sh "trivy image --scanners vuln ${env.MAVEN_IMAGE}:${BUILD_NUMBER} > rapportimage.txt || true"
-        //     }
-        // }
+        stage('Trivy Image Scan'){
+            environment{
+                TMPDIR = "/var/tmp"
+            }
+            steps{
+                sh "trivy image --scanners vuln ${env.MAVEN_IMAGE}:${BUILD_NUMBER} > rapportimage.txt || true"
+            }
+        }
 
         stage('Docker Push'){
             steps{
