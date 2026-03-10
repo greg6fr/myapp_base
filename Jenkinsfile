@@ -82,10 +82,10 @@ pipeline {
                         sh """
                         git config user.name "Jules Gregoire"
                         git config user.email "jules.gregoire@test.com"
-                        imageTag=\$(grep -oP '(?<=jules.gregoire/myapp-base-devsecops:)[^ ]+' deploy.yaml)
+                        imageTag=\$(grep -oP '(?<=96622564/myapp-base-devsecops:)[^ ]+' deploy.yaml || true)
                         echo \$imageTag
                         echo ${MAVEN_IMAGE}:\$imageTag
-                        sed -i "s|jules.gregoire/myapp-base-devsecops:\$imageTag|jules.gregoire/myapp-base-devsecops:${BUILD_NUMBER}|" deploy.yaml
+                        sed -i "s|96622564/myapp-base-devsecops:[^ ]*|96622564/myapp-base-devsecops:${BUILD_NUMBER}|" deploy.yaml
                         git add deploy.yaml
                         git commit -m "Update deployment image to version ${BUILD_NUMBER}"
                         git push https://${GIT_USER_NAME}:\$gitlab@repo-dev.efi-academy.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:master
