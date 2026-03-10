@@ -77,7 +77,7 @@ pipeline {
                 GIT_USER_NAME='jules.gregoire'
             }
             steps{
-                dir('manifests-devsecops'){
+                dir('manifests_devscops'){
                     withCredentials([string(credentialsId:'GitLab', variable: 'gitlab')]){
                         sh """
                         git config user.name "Jules Gregoire"
